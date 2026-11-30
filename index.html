@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#390712">
+  <title>Одна планета</title>
+  <style>
+:root {
+  color-scheme: light;
+  background: #fff;
+  color: #52101e;
+  font-family: Georgia, serif;
+  --burgundy: #4d0d1b;
+  --light-paper: #fcf8fa;
+  --paper: #f7d8e5;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid #e7a44d; outline-offset: 5px; }
+img { display: block; }
+html:has(dialog[open]) { overflow: hidden; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.opening {
+  position: relative;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  width: min(100%, 1066px);
+  margin-inline: auto;
+  overflow: hidden;
+  background: var(--burgundy);
+}
+.opening:not(:has(.gift-stage:not([hidden]))) { background: var(--light-paper); }
+
+.entrance, .gift-stage {
+  display: grid;
+  justify-items: center;
+  gap: clamp(26px, 5.6svh, 66px);
+}
+
+.avatar { width: clamp(136px, 25vw, 250px); height: auto; }
+
+.enter {
+  position: relative;
+  width: clamp(208px, 37vw, 386px);
+  height: clamp(36px, 4.3vw, 44px);
+  background: var(--burgundy);
+  border: 0;
+  padding: 0;
+}
+
+.enter::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  aspect-ratio: 1;
+  background: var(--light-paper);
+  clip-path: polygon(0 25%, 51% 25%, 51% 0, 100% 50%, 51% 100%, 51% 75%, 0 75%);
+  transition: transform .2s ease;
+}
+
+@media (hover: hover) {
+  .enter:hover::after { transform: translateX(4px); }
+  .gift:hover .gift-art { transform: translateY(-5px) rotate(-2deg); }
+}
+
+.gift-stage { animation: gift-appears .58s ease-out both; }
+.gift {
+  display: grid;
+  justify-items: center;
+  gap: clamp(14px, 3.2svh, 32px);
+  border: 0;
+  padding: 0;
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gift-art {
+  width: clamp(148px, 22.5vw, 260px);
+  position: relative;
+  transition: transform .24s ease;
+}
+
+.gift-art img { width: 100%; height: auto; }
+.gift-base, .gift-lid { position: absolute; inset: 0; visibility: hidden; }
+.gift.is-opening { cursor: default; }
+.gift.is-opening .gift-ready { visibility: hidden; }
+.gift.is-opening .gift-base, .gift.is-opening .gift-lid { visibility: visible; }
+.gift.is-opening .gift-lid { animation: lift-lid .89s cubic-bezier(.18, .66, .42, 1) both; }
+
+@keyframes gift-appears {
+  from { opacity: 0; transform: translateY(10px) scale(.92); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes lift-lid {
+  65% { opacity: 1; }
+  to { opacity: 0; transform: translate(28%, -58%) rotate(24deg); }
+}
+
+.kisses {
+  position: fixed;
+  z-index: 3;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.kisses img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.kiss-backdrop {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, #9a1230, #4d0d1b 83%);
+  opacity: 0;
+}
+
+.album { overflow-x: clip; }
+.intro-letter {
+  display: grid;
+  grid-template-columns: minmax(7.25rem, 1fr) minmax(0, 42rem) minmax(7.25rem, 1fr);
+  align-items: end;
+  width: min(83.3%, 1066px);
+  margin-inline: auto;
+  padding: clamp(2rem, 4vw, 4rem) 1rem 1rem;
+  background: var(--light-paper);
+}
+.intro-copy {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  padding-block-end: clamp(1rem, 3vw, 2.75rem);
+  color: #3a1a16;
+  font: 800 clamp(1.03rem, 1.56vw, 1.37rem)/1.46 'Arial Rounded MT Bold', 'Trebuchet MS', system-ui, sans-serif;
+  letter-spacing: .01em;
+  text-align: center;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.intro-copy p { margin: 0; }
+.intro-copy p + p { margin-block-start: 1em; }
+
+.mailbox {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  display: grid;
+  justify-items: center;
+  gap: .2rem;
+  width: min(100%, 9rem);
+  color: #291716;
+  background: transparent;
+  border: 0;
+  border-radius: .45rem;
+  padding: 0;
+  font: 750 .9rem/1.25 system-ui, sans-serif;
+}
+.mailbox img { width: 100%; height: auto; transition: transform .24s ease; }
+.mailbox:active img { transform: scale(.95); }
+.mailbox:hover img { transform: translateY(-4px) rotate(-3deg); }
+
+.panel {
+  position: relative;
+  width: min(100%, 1280px);
+  margin-inline: auto;
+}
+.panel > img { width: 100%; height: auto; }
+
+.hotspot {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 6px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hotspot:active { background-color: #fff3; }
+@media (hover: hover) {
+  .hotspot:hover { background: #fffbf31a; }
+  .hotspot.box:hover { transform: translateY(-3%); }
+}
+.hotspot.box { transition: transform .2s ease; }
+
+.replay {
+  position: absolute;
+  bottom: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: #621726;
+  color: #fff9fc;
+  border: 1px solid #fff4;
+  border-radius: 999px;
+  padding: .63rem 1.22rem;
+  font-weight: 700;
+}
+.replay:hover { background: #7c2133; }
+
+.detail {
+  width: fit-content;
+  max-width: min(94vw, 58rem);
+  max-height: 93dvh;
+  padding: clamp(.75rem, 2.5vw, 1.4rem);
+  overflow: auto;
+  border: 1px solid #d5a6b8;
+  border-radius: 13px;
+  background: #fae5ed;
+  color: #52101e;
+  box-shadow: 0 16px 65px #24050c60;
+}
+.detail::backdrop { background: #300811dc; }
+.detail-top, .detail-controls { display: flex; align-items: center; gap: .8rem; }
+.detail-top { justify-content: space-between; margin-bottom: .65rem; }
+.detail h2 { font-size: clamp(1.1rem, 3vw, 1.42rem); margin: 0; }
+.detail-controls { justify-content: center; margin-top: .65rem; }
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #c690a5;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font: 1.75rem/1 system-ui, sans-serif;
+}
+.icon-button:hover { background: #f2c8d9; }
+.detail-crop {
+  position: relative;
+  overflow: hidden;
+  margin-inline: auto;
+  max-width: 100%;
+}
+.detail-crop img { position: absolute; max-width: none; height: auto; }
+.wish-card, .sticker-card {
+  position: fixed;
+  z-index: 5;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.wish-card {
+  width: min(32.75rem, calc(100% - 2rem));
+  min-height: 12.7rem;
+  display: grid;
+  align-items: center;
+  padding: 3.3rem 1.45rem 2rem;
+  background: linear-gradient(145deg, #fffaf0, #f8edde);
+  color: #5c2030;
+  border: 1px solid #d1a174;
+  border-radius: .55rem;
+  box-shadow: 0 .35rem 1.15rem #62213622;
+  font: 400 clamp(1.125rem, 3.4vw, 1.65rem)/1.32 Georgia, serif;
+  text-align: left;
+}
+.wish-card::before {
+  content: '';
+  position: absolute;
+  inset: .43rem;
+  border: 1px dashed #d1a174;
+  border-radius: .3rem;
+  pointer-events: none;
+}
+.wish-card::after {
+  content: '♥';
+  position: absolute;
+  inset: .75rem .95rem auto auto;
+  padding: .24rem .34rem;
+  border: 1px dashed #af536c;
+  border-radius: .15rem;
+  background: #f9d8e3;
+  color: #9b324d;
+  font: bold 1.1rem/1.2 Georgia, serif;
+  transform: rotate(8deg);
+}
+.sticker-card {
+  width: min(68vw, 19rem);
+  padding: 0;
+  border: 0;
+  border-radius: .25rem;
+  background: transparent;
+}
+.sticker-card img {
+  width: 100%;
+  height: auto;
+  max-height: 62dvh;
+  object-fit: contain;
+  filter: drop-shadow(0 .4rem .7rem #2c0a1560);
+}
+.envelope-card { width: min(58vw, 14.5rem); }
+.story-dialog.envelope-video-dialog { width: min(94vw, 27rem); }
+.story-dialog.envelope-video-dialog.is-landscape { width: min(94vw, 54rem); }
+.envelope-video-dialog video { object-fit: contain; }
+.hotspot.coco-envelope { clip-path: polygon(0 43%, 89% 0, 100% 23%, 80% 78%, 35% 100%); }
+
+.story-dialog { width: min(94vw, 54rem); }
+.story-dialog video { display: block; width: 100%; max-height: 70dvh; background: #24050c; }
+.story-file { display: grid; gap: .5rem; }
+.story-file input { max-width: 100%; padding: .25rem 0; }
+
+@media (max-width: 760px) {
+  .panel { width: 120%; margin-inline: -10%; }
+  .intro-letter { width: 100%; grid-template-columns: minmax(0, 1fr); padding: 1.7rem 1.1rem 1.15rem; }
+  .intro-copy, .mailbox { grid-column: 1; grid-row: auto; }
+  .intro-copy { padding-block-end: 1.35rem; }
+  .mailbox { justify-self: center; width: min(34vw, 7rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+    .password-form { position: relative; display: flex; width: clamp(208px, 37vw, 386px); background: var(--burgundy); }
+    .password-form input {
+      min-width: 0; flex: 1; padding: 0 12px; border: 0; background: transparent;
+      color: var(--light-paper); font: 1.1rem system-ui, sans-serif;
+    }
+    .password-form input:focus-visible { outline: 2px solid #e7a44d; outline-offset: -2px; }
+    .password-form .enter { width: clamp(36px, 4.3vw, 44px); flex-shrink: 0; }
+    .password-form .enter:disabled { opacity: .5; cursor: wait; }
+    .password-status {
+      position: absolute; top: calc(100% + .65rem); width: 100%; margin: 0;
+      color: var(--burgundy); text-align: center; font: .925rem/1.4 system-ui, sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <h1 class="sr-only">Одна планета</h1>
+  <main class="opening" aria-label="Вход в альбом">
+    <div class="entrance">
+      <img class="avatar" src="data:image/webp;base64,UklGRioOAABXRUJQVlA4TB0OAAAvWsFWECenoG0bJgTGH3DbPQTTNBsKAQRAQaPIbROGdcXwDKAWbBIC14Y1pxNsOXCvkWhlzwWauyNadf+gZwMEj///v09a//9IHwk4QPYsB42oOIrjOKB4moqe4lGskzM0dNBJ7KAz3djzbugyHXl3pdO4J52sUoYawL7jYEhUXAGFPP4UMl7P1+PxfL7eK6L/EwD/F+vUlMycO/JnWGbNKZw7p8AyPS8nMzUh3tCZad3+7HtfnTgdwJgP+n7+/v3aHWVzkwyT9EXrH6378ufzIRR5uNXzmm1lrqFhsqx/4WvfOOp3+KcPqkunGRBZFa8fG0Ya//C+srnQbBQk3P30N2eR2KFvHplnACSs//giEn3etS5B5TKrvEEkPbi/2qJms5/5KYQcnqwrNSvWkpc7kdEh96YUVTKXvnUG2b319do4BUp4sB2ZvvDGbMUpePsKcv5TVZKymP52ENkfei1XSZJrelEKb3+xTDkK372G8tj0zykKYVp/FCXTZ5ukCMk1vSih55+YqgDm7b0oqYPPpEqeacsplFj/9niJM61vQ8nt3mKStbkNKMEtq6Us+e0xlONv8qXLtGMQpfnmC4lytagRpfrcVonK2B1C2T5ikaV/DKCE36gxy9Cs4yjpLUXSM+XlUZT2269OkZtVZ1DqfcUSM8mJsh/aNVVW5rWhAvqK5eTxEVTC0K5p8pG9F5WxaYZslF1EhbxklYttt1Apx58xyUPcW6icBzNkIeM4Kqh/kRwU+lFJg9tkYN1VVNV/x7FXjQp7PIO3uN2otGdmcZZyFBV3yMqXxYfKO7qFq9IAqrCdpzXXUY2dcQytGUVV/pif+0ZRnZ3c3DeGKu3kZccYqrWTkx2o3E4+NocYGuxsOOz9+rNPPXsOnmg7N8oPOrnYPIa8NtdvLYSop697veEmL+jkYfMY8jl88Pl7pkHM45c+7jnPCDo5KB9DNm95t0wFjU3Wj67xgU76ykeQy5BnPgh5xztBNtBJXfkIMhnyzAdh73gnyAXaaZsTQCZ9VhB61j4uQpsoy+xBHq/tjAfR153hAYN30TXpF+SxaQboMMHDAwbyyfoEeXRPBn3uvMUCdqQQ5UAWgzbQbUk/C3jQTFIVsnjjHtDx7F4WsJ6iuTdZuLICdJ3dyQJW05PqQw7PFYHO05pYuL2SnP3I4bUFoPvkLg5waDoxtcjhiBUIzOvjAJsnkXJ3iIPQOiDxzgAHWE/JjIvIoQOIvCfEAVbQYW5CDveaqQAHC1csZDiQQ38akGk+wQE2TyKiLMTB7aVAaM4gB1hPQ9oAcugGUm0s4FoSvkcOAxm0wDEW+jIIsCOLNiB27jgH6NbfilssNAC5ThZwrd7i2pDFCnryxljoy9CZHVnsMdEDbhbQo68/XefBBgQXjrGAG3TlRRZ74imCL3m4kKSjDcijA0iu4AHr9ZN0gQkLTZOGeBi/Wzcu5LEBiH6TB+yZrJP540zYqJrJBNbq5DAyaaHKfImJq1m6KEcm/UD2HibQpYe4U1y46arhYrxEB9XIZRVdi7nAX8VLHmKjmK64EBdYKVwdsplKF1xgozdesJwRNkaA8GY20CaYC9m8SNkePnoThJo5zoefso/4QLtQbuSzlzInI/0JAhWNM3KasjpG0C6QFxntoOw1TvoShClCTlsoe5YTtAvjZaVNFfriBSlEVjsoe40VtAni4uU0ZXW8dJuESA/y0kuZkxfcIIQDefVT9hEzLSYBEi4zc5GyPcxgiQDVyOwIZc3cuLWL7+YGUwm7wM3NDM2syG4xXXEhbrBWMw8/1XQtRnbPmjTKGONnD101/GC5Rnbk95KZrEMMebUxnWQIF1E1ZZSh21maWJHjp6gqQ47tmrhZ+p0qN0vtWmTcZAkX0TTpBku4WINK5NlJUwXyXK+Bh6lBmvYyNTQpZsnXmEIbRXPGmMLymFUi190mgtzItStmXrawgp45Y2z1m2KUfJuvdnpcyLc1RpXIuI2awnHGXDHychbIJKYBGe83xWTyMGfopsWGrJfExIq8301JToA3R0zqmBvMocPcgLw3xqSdOTxhJsOB3KfGIA/Zd1BhDbFXGYNq/kLraSgIIPvuGHj5w5FVFOT9gfz7o5s8LAF47U79ZZxEGbREtRilcKBIb2m/ohTaoqqWA7yyQl/ZnSiH7qjckoA37tHT7F6URH9UfllAfFA/KwZRGi1RWFAiP0rQSc0tlEdbFJUyge0WPSR/gzLpiqJeKvDqk/HClf+BUtkYRbtcIJ5aJVbBIZTMoDki803ZQPzWKk7BhyifiyOaizLa9s9JQqw5gDJaHVGllCAOOO7QKvkRH8qpKyKHpCDiN39N1KDkg2soqw0ReeQFEZvrtxZGN33d6w03UWIHI/JJzYT9vx3xev7zw93uL74/1HR2FKU3N4LEkPxItzWCEjScqyOwGU+uCBzGU0MEbuPJH0GD8TQWH85vPKElTNy4AWUNY0ED2hbGakQ5wtiMKFeYWiPKE6bOiGoI4zKifGG8RtRwmEYjCs0T+QypyRMNG1IJE5jQkE42stKNrIwJzMZUtvEV9z+ucieIN6by/mdAKBQaHx8bGxsbHx8PhaQoX2qGfQ2e+lrbvYtyIMYZd67e/ozT80PPNSMl8OunL277czIInLqoosa55/crkpE3QZw8BA68+s+SFNBvysIt//Fj0IAYPvrGxhlAY1HV7lYpyJ3AzF6bc3MBULvs3pd/4i5bAk6+tzEDqJ5WvqtV3c7u3poN1KdVuAJcZU1g4unMG8uAS+t7Ayyls9XpKAJeS53n+UmeAEaZ8T83BzgudgWZSZjIz8o3q4HtlEd9rEyeqJGPc8/mAO+lnzJinugwF9+tAQlMfeosFzCxh4Xg+wUgi3/vZGE4jIuBwIsZIJNlhxloD1NHXu+DU0E2F35K3uEwduJObQYpLfiCOHeYDaT1/gOkdVkjaXVhFhN2tgqkdtMZwuxh0sjqfwSk94nLZG0IA8NE7UoECU57l6rF4dpJ+m0+SPLcn2hKC+cl6PojINHb+gkahvAuer7OA6me9jo97RE4qAlUgHTP7aDGG4GNmB+yQcbfIaY+grm07ARJ/+sgKdURmG8Q0lME0p65n5KSCKCRDhdIfQ0haZG4yKgCybdepmIQIrUTESgF6bf4iDgcUTkNXdNBAZMO0FAXUS4J3kRQwzdIqIwIBgl4CZRxOwWWyDz6qwKFrNDfIERu110FKGWZ7rxRlOjs2l2gmH+5obPaKBKCuhpaAMq59Kq+rFFAo54Cc0BBl97Q02haNPU6GlkCSrpaTw0QbaWOykFRbTpyRGXRz/2grA79WKMCn17eAIV162V0SnT1OvkalPaoThog+nJ9+BPVJnNAH44YTBnVxWJQ3JX6KIkBHNbDTlDeV/UwbIqFXQcHQIGbdOCFWM4VbyBNhfKviFcdEzgt3AZQ4u3iTY+NQ7RjoMgnRGuE2M4VrUCVCkSrjRH4xHoLlPkVwebGqk6oQKI6wR9CtUOsFwu1AxR6rVC1MQOfQD2g1C0izY1dnUAPqNV9ArVD7BeL0w+K3S2OXQNoF+ZJ1dohzO1MLeyiXElQLfCL4gEts24I8hoo99OiWDUBtyAF6pUriN+kTZkYraDgv4rxKmhr+i8hnlSxnUKM5WsErwqRrWK5QnwFWk8fE6ABlPxnEUo0A48ANWpWK0A7aF8iQLGaWQWoFgBatQM1T9BuOEmESs2aFQ26NKsDEePPafWeqn2sVTBPCKjVaruqPaiVC8RMH9ZoiaoVazVHEHBoZFG1P2nkBVFTh7VJUzXQ6C5hwKENKPuoJodB3NQBQ+KqJkUCgd2QGNLCCyJPHdDilrKjlkVCwcNaGJFfgeBnDJVZolUaKS4Q/ifjJJApntU4qQYdHjZKfHF6KBo3SMpAlx8bI9+CPjMCRsj1fJ2AzQixg269xkdrnH7yrxsd40tBx3ajox50/bux0Zeir+XGxt9A57VGhgf0bv7ZuOjL0B3MumFYbAACbUaFB0j0GBP+HBrSBwyJ5UBkWciAsAOZDuNhL9BpPmY0+NMIgdwBYyG4FEgtCxkK24BYh5FQD+QeMg6OA70pHUbBuSyCIP+CMTCyHEheGDQENgHRm0IGgAPItqvft0D4e6rXkUgZfKl2/flAevxxleufB8QnN6nbpXlAfsYZVbu0FBic1adm15cCi4suqtiNlcBk4aB6XS8FNgv9qnW9FBi1+NXqeimwavGp1PVSYDb3tDpduQvYTWtSpfMLgOFpJ9ToTD6wPGWfCrVkAddu9TmSCHy/pTq744Bzu9o8BMyvCqhLoBTYt7SrSpsFJDDBoyb7UkAOX1IRhwlkcc2galxdDxKZ85Na+ApBLp9ViT0pIJsrz6lCsBokNP2IGpxcAFJqeui6AuyeCrI6s0H2zq0HiTU9OSJzoXcTQW4LG+Xttz+D/D59Tc6u1YAUZ38qY1/lgiwXN8rWqVUg0aaqQZm6WRsPcp1SJ0+f5oN8F3wuR0eXgZwXN8pP12qQ939dkJv+B0HqE1+8LC9XahNA9qc9MyAnwbp0UMGpj/ol5OM8UMW4HT65uPxmHqikae0Reeh5NBGUc/7HcnC0AtQ067k+7s6/bAGF3bKHs/3rQHXTH/6Fp8aaXFDimc/5uOl6biYo9BJHBx/NLywA5Z71zK8MjB6szgFFz3/Me5mywEcbp4HSm5c+tW+YpPZXi81gCC576rs+UrpcVTPAUMy9r64hSEDfvhdWJ4MxueQfL3t+v6mXNvfOsnQwPKevfnTXty1D4nQfePuxewvAYC1c84Cj3v39id/OBKIZ8v2y/9P6lx77R/mK2Rnw/wQCAA==" width="347" height="348" alt="">
+      <form class="password-form">
+        <label class="sr-only" for="password">Пароль</label>
+        <input id="password" type="password" inputmode="numeric" autocomplete="current-password" required>
+        <button class="enter" type="submit" aria-label="Войти"></button>
+        <p class="password-status" role="status"></p>
+      </form>
+    </div>
+  </main>
+  <script>
+    const form = document.querySelector('.password-form');
+    const password = document.querySelector('#password');
+    const submit = form.querySelector('button');
+    const status = document.querySelector('.password-status');
+    function bytes(value) {
+      if (Uint8Array.fromBase64) return Uint8Array.fromBase64(value);
+      const binary = atob(value);
+      const result = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) result[i] = binary.charCodeAt(i);
+      return result;
+    }
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (submit.disabled) return;
+      if (!globalThis.crypto?.subtle) {
+        status.textContent = 'Открой файл в современном браузере.';
+        return;
+      }
+      submit.disabled = true;
+      status.textContent = 'Открываю альбом…';
+      try {
+        const material = await crypto.subtle.importKey(
+          'raw', new TextEncoder().encode(password.value), 'PBKDF2', false, ['deriveKey'],
+        );
+        const key = await crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: bytes('NDqBj8esBQyZHLqytKKLRg=='), iterations: 650000, hash: 'SHA-256' },
+          material, { name: 'AES-GCM', length: 256 }, false, ['decrypt'],
+        );
+        const plain = await crypto.subtle.decrypt(
+          { name: 'AES-GCM', iv: bytes('/Rgjw2b7u+AvNMct') },
+          key, await (async () => {
+            const chunks = await Promise.all(['album-01.bin', 'album-02.bin', 'album-03.bin', 'album-04.bin', 'album-05.bin', 'album-06.bin', 'album-07.bin', 'album-08.bin', 'album-09.bin', 'album-10.bin', 'album-11.bin', 'album-12.bin', 'album-13.bin', 'album-14.bin', 'album-15.bin'].map(async path => {
+              const response = await fetch(path);
+              if (!response.ok) throw new Error('Album download failed');
+              return new Uint8Array(await response.arrayBuffer());
+            }));
+            const cipher = new Uint8Array(chunks.reduce((size, chunk) => size + chunk.length, 0));
+            let offset = 0;
+            for (const chunk of chunks) { cipher.set(chunk, offset); offset += chunk.length; }
+            return cipher;
+          })(),
+        );
+        const album = document.createElement('iframe');
+        album.title = 'Одна планета';
+        album.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0';
+        album.srcdoc = new TextDecoder().decode(plain);
+        document.body.replaceChildren(album);
+      } catch {
+        status.textContent = 'Неверный пароль.';
+        password.focus();
+        password.select();
+      } finally {
+        submit.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
